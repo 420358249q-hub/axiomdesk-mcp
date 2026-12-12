@@ -2,7 +2,7 @@
 """AxiomDesk MCP Server — Real-Time Prediction Market & Deribit IV Arbitrage Tools for AI Agents.
 
 Supports stdio JSON-RPC 2.0 MCP protocol for Claude Desktop, Cursor, Antigravity, and autonomous trading agents.
-Default API base: https://axiom.kairoapi.com (override with AXIOM_API_BASE).
+Default API base: https://opponent-ntsc-guy-hiking.trycloudflare.com (override with AXIOM_API_BASE).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-DEFAULT_API_BASE = "https://axiom.kairoapi.com"
+DEFAULT_API_BASE = "https://opponent-ntsc-guy-hiking.trycloudflare.com"
 API_BASE = os.environ.get("AXIOM_API_BASE", DEFAULT_API_BASE).rstrip("/")
 API_KEY = os.environ.get("AXIOM_API_KEY", "").strip()
 

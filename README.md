@@ -14,7 +14,7 @@ Official Model Context Protocol (MCP) stdio server & Python client for **AxiomDe
 
 ```bash
 pip install -r requirements.txt
-export AXIOM_API_BASE="https://axiom.kairoapi.com"
+export AXIOM_API_BASE="https://opponent-ntsc-guy-hiking.trycloudflare.com"
 # Optional: supply your key, or call the `claim_trial_key` MCP tool for 10 free live calls
 export AXIOM_API_KEY="axm_..."
 python3 mcp_server.py
@@ -29,7 +29,7 @@ python3 mcp_server.py
       "command": "python3",
       "args": ["/path/to/axiomdesk-mcp/mcp_server.py"],
       "env": {
-        "AXIOM_API_BASE": "https://axiom.kairoapi.com",
+        "AXIOM_API_BASE": "https://opponent-ntsc-guy-hiking.trycloudflare.com",
         "AXIOM_API_KEY": "axm_optional_or_use_claim_trial_key"
       }
     }
