@@ -1,4 +1,6 @@
 # AxiomDesk MCP Server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-420358249q-hub-axiomdesk-mcp-ad5c53a8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-420358249q-hub-axiomdesk-mcp-ad5c53a8)
+
 
 Official Model Context Protocol (MCP) server (both **Hosted Streamable HTTP** and local **stdio** transport) for **AxiomDesk** — real-time prediction market & crypto options arbitrage intelligence.
 
