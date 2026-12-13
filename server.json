@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.420358249q-hub/axiomdesk-mcp",
+  "description": "Real-time cross-market prediction market & Deribit IV/Basis arbitrage intelligence via Hosted Streamable HTTP and stdio.",
+  "repository": {
+    "url": "https://github.com/420358249q-hub/axiomdesk-mcp",
+    "source": "github"
+  },
+  "version": "3.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://opponent-ntsc-guy-hiking.trycloudflare.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "axiomdesk-mcp",
+      "version": "3.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

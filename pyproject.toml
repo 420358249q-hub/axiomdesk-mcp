@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axiomdesk-mcp"
+version = "3.1.0"
+description = "MCP server & Hosted Streamable HTTP client for AxiomDesk cross-market Deribit IV, Polymarket CLOB, Kalshi, NegRisk & Basis Carry arbitrage signals."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "AxiomDesk"}
+]
+keywords = ["mcp", "polymarket", "kalshi", "deribit", "arbitrage", "prediction-markets", "options-iv", "http-402"]
+dependencies = [
+  "httpx>=0.27.0",
+]
+
+[project.scripts]
+axiomdesk-mcp = "mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/420358249q-hub/axiomdesk-mcp"
+Repository = "https://github.com/420358249q-hub/axiomdesk-mcp"
+"Live Server Card" = "https://opponent-ntsc-guy-hiking.trycloudflare.com/.well-known/mcp/server-card.json"
+
+[tool.setuptools]
+py-modules = ["mcp_server"]

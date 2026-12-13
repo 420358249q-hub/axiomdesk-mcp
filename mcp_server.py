@@ -20,6 +20,14 @@ API_KEY = os.environ.get("AXIOM_API_KEY", "").strip()
 
 TOOLS = [
     {
+        "name": "get_public_market_pulse",
+        "description": (
+            "Free zero-auth market pulse: live Deribit BTC/ETH 30d ATM IV, venue health, "
+            "verified shadow portfolio stats, and redacted top arbitrage spreads."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
         "name": "get_live_arbitrage_signals",
         "description": (
             "Fetch live post-fee quantitative arbitrage signals across Deribit Options IV (One-Touch & Breeden-Litzenberger), "
@@ -77,6 +85,9 @@ def call_tool(name: str, args: dict[str, Any], *, client: httpx.Client | None = 
     own_client = client is None
     http = client or httpx.Client(timeout=15.0)
     try:
+        if name == "get_public_market_pulse":
+            r = http.get(f"{API_BASE}/api/public/teaser")
+            return {"status": r.status_code, "data": r.json()}
         if name == "get_live_arbitrage_signals":
             r = http.get(
                 f"{API_BASE}/api/v1/signals",
@@ -123,7 +134,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "axiomdesk-mcp", "version": "3.0.0"},
+                "serverInfo": {"name": "axiomdesk-mcp", "version": "3.1.0"},
             },
         }
     if method == "tools/list":

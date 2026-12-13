@@ -16,6 +16,7 @@ def test_initialize_and_tools_list() -> None:
     assert tl is not None
     names = {t["name"] for t in tl["result"]["tools"]}
     assert {
+        "get_public_market_pulse",
         "get_live_arbitrage_signals",
         "get_deribit_iv_surface",
         "claim_trial_key",
@@ -26,6 +27,8 @@ def test_initialize_and_tools_list() -> None:
 
 def test_tool_calls_with_mock_transport() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/public/teaser":
+            return httpx.Response(200, json={"market_snapshot": {"btc_iv_30d_pct": 42.1}})
         if request.url.path == "/api/v1/trial":
             return httpx.Response(200, json={"raw_key": "axm_trial_123456", "credits_remaining": 10})
         if request.url.path == "/api/v1/signals":
@@ -38,6 +41,10 @@ def test_tool_calls_with_mock_transport() -> None:
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     mcp_server.API_KEY = ""
+    res_pulse = mcp_server.call_tool("get_public_market_pulse", {}, client=client)
+    assert res_pulse["status"] == 200
+    assert res_pulse["data"]["market_snapshot"]["btc_iv_30d_pct"] == 42.1
+
     res_402 = mcp_server.call_tool("get_live_arbitrage_signals", {}, client=client)
     assert res_402["status"] == 402
 
